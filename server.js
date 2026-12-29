@@ -51,6 +51,10 @@ app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 app.get('/perfumes/new', perfumesCtrl.showCreatePerfume)
+app.post('/perfumes/new', perfumesCtrl.createPerfume)
+app.get('/perfumes/index', perfumesCtrl.index)
+app.get('/perfumes/:perfumeId', perfumesCtrl.showPerfume)
+
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"

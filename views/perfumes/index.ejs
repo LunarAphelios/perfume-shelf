@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<body>
+
+    <h1>View the shelf </h1>
+
+    <div class="perfumes">
+        <% perfumes.forEach((perfume) => { %>
+            <img src="<%= perfume.image %>" alt="perfume image">
+            <h2> <%= perfume.name %></h2>
+       <%  }) %>
+
+
+    </div>
+   
+
+</body>
+</html>
