@@ -7,7 +7,13 @@
         <% perfumes.forEach((perfume) => { %>
             <img src="<%= perfume.image %>" alt="perfume image">
             <h2> <%= perfume.name %></h2>
-       <%  }) %>
+            
+
+            <a href="/perfumes/<%= perfume._id %>">View Perfume</a>
+            <br />
+            <br />
+            <br />
+        <%  }) %>
 
 
     </div>

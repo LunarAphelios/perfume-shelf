@@ -51,9 +51,12 @@ app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 app.get('/perfumes/new', perfumesCtrl.showCreatePerfume)
-app.post('/perfumes/new', perfumesCtrl.createPerfume)
+app.post('/perfumes', perfumesCtrl.createPerfume)
 app.get('/perfumes/index', perfumesCtrl.index)
 app.get('/perfumes/:perfumeId', perfumesCtrl.showPerfume)
+app.get('/perfumes/:perfumeId/edit', perfumesCtrl.editPerfume)
+app.put('/perfumes/:perfumeId', perfumesCtrl.updatePerfume)
+app.delete('/perfumes/:perfumeId', perfumesCtrl.deletePerfume)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

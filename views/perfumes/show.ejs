@@ -1,7 +1,15 @@
 <%- include('../partials/head') %>
 <body>
 
-    <h1>This is the show page!</h1>
+    <h1> <%= perfume.name %> </h1>
+    <img src="<%= perfume.image %>" alt="perfume image">
+    <h2> Price: <%= perfume.price %> BD </h2>
+    <h2> Release date: <%= perfume.releaseDate %></h2>
+    
+    <a  href="/perfumes/<%= perfume._id %>/edit">Edit Perfume</a>
 
+    <form action="/perfumes/<%= perfume._id %>?_method=DELETE" method="POST">
+    <button class="delete-button" type="submit">Delete perfume</button>
+</form>
 </body>
 </html>

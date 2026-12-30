@@ -19,13 +19,36 @@ const index = async (req, res) => {
 }
 
 const showPerfume = async (req, res) => {
-    const foundPerfume = await Perfume.findByID(req.params._id)
-    res.render('perfumes/perfumeId')
+    console.log(req.params.perfumeId)
+    const foundPerfume = await Perfume.findById(req.params.perfumeId)
+    
+    res.render('perfumes/show.ejs', { perfume: foundPerfume })
+}
+
+const editPerfume = async (req, res) => {
+    const foundPerfume = await Perfume.findById(req.params.perfumeId)
+    res.render('perfumes/edit.ejs',{perfume: foundPerfume})
+}
+
+const updatePerfume = async (req, res) => {
+    const foundPerfume = await Perfume.findById(req.params.perfumeId)
+    await Perfume.findByIdAndUpdate(req.params.perfumeId,req.body)
+    res.redirect(`/perfumes/${req.params.perfumeId}`)
+}
+
+const deletePerfume = async (req, res) => {
+    const foundPerfume = await Perfume.findById(req.params.listingId)
+    
+    await Perfume.findByIdAndDelete(req.params.perfumeId)
+    res.redirect('/perfumes/index')
 }
 
 module.exports = {
     showCreatePerfume,
     createPerfume,
     index,
-    showPerfume
+    showPerfume,
+    editPerfume,
+    updatePerfume,
+    deletePerfume
 }

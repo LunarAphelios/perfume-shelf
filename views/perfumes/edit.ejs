@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<body>
+
+    <h1>Edit perfume!</h1>
+    <form action="/perfumes/<%= perfume._id %>?_method=PUT" method="POST">
+    Perfume name:
+    <input type="text" name="name" value=" <%= perfume.name %> "  required >
+    Image URL:
+    <input type="text" name="image" value=" <%= perfume.image %> " >
+    Price:
+    <input type="number" name="price" value=" <%= perfume.price %> " required>
+    Release date:
+    <input type="date" name="releaseDate" required>
+    <br />
+    <br />
+    <button type="submit">Edit</button>
+
+    </form>
+
+
+</body>
+</html>
